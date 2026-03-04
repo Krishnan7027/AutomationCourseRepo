@@ -19,6 +19,9 @@ public class HandlingWebElementCommands extends Base {
 		
 		WebElement showMessageButton = driver.findElement(By.id("button-one"));
 		showMessageButton.click();
+		//predefined methods
+		System.out.println(showMessageButton.isDisplayed());
+		System.out.println(showMessageButton.isEnabled());
 		
 		WebElement yourMessage = driver.findElement(By.id("message-one"));
 		System.out.println(yourMessage.getText());

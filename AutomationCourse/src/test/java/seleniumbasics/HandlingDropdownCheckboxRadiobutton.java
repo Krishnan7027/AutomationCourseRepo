@@ -10,7 +10,9 @@ public class HandlingDropdownCheckboxRadiobutton extends Base {
 		// TODO Auto-generated method stub
 		HandlingDropdownCheckboxRadiobutton obj = new HandlingDropdownCheckboxRadiobutton();
 		obj.browserLaunch();
-		obj.verifyDropdownButton();
+//		obj.verifyDropdownButton();
+		obj.verifyCheckBoxButton();
+//		obj.verifyRadioButton();
 	}
 	
 	public void verifyDropdownButton() {
@@ -26,6 +28,20 @@ public class HandlingDropdownCheckboxRadiobutton extends Base {
 		
 		//select by visible text
 		sobj.selectByVisibleText("SQL");
+	}
+	
+	public void verifyCheckBoxButton() {
+		driver.navigate().to("https://www.webdriveruniversity.com/Dropdown-Checkboxes-RadioButtons/index.html");
+		WebElement checkBoxButton = driver.findElement(By.xpath("//input[@value='option-2']"));
+		checkBoxButton.click();
+		//predefined method
+		System.out.println(checkBoxButton.isSelected());
+	}
+	
+	public void verifyRadioButton() {
+		driver.navigate().to("https://www.webdriveruniversity.com/Dropdown-Checkboxes-RadioButtons/index.html");
+		WebElement radioButton = driver.findElement(By.xpath("//input[@value='purple']"));
+		radioButton.click();
 	}
 
 }
