@@ -16,7 +16,7 @@ public class HandlingTables extends Base {
 	public void handleTablesFn() {
 		driver.navigate().to("https://money.rediff.com/indices/nse");
 		WebElement tableElement = driver.findElement(By.id("dataTable"));
-//		System.out.println(tableElement.getText());
+		System.out.println(tableElement.getText());
 		
 		WebElement tableRow = driver.findElement(By.xpath("//table[@id='dataTable']/tbody/tr[10]"));
 		System.out.println(tableRow.getText());

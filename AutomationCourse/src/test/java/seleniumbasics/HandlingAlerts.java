@@ -11,7 +11,8 @@ public class HandlingAlerts extends Base {
 		HandlingAlerts obj = new HandlingAlerts();
 		obj.browserLaunch();
 //		obj.verifySimpleAlert();
-		obj.verifyConfirmSimpleAlert();
+//		obj.verifyConfirmSimpleAlert();
+		obj.verifyPromptAlert();
 	}
 	
 	public void verifySimpleAlert() {
@@ -25,11 +26,22 @@ public class HandlingAlerts extends Base {
 
 	public void verifyConfirmSimpleAlert() {
 		driver.navigate().to("https://demoqa.com/alerts");
-		WebElement simpleAlert = driver.findElement(By.xpath("//button[@id='confirmButton']"));
-		simpleAlert.click();
+		WebElement confirmAlert = driver.findElement(By.xpath("//button[@id='confirmButton']"));
+		confirmAlert.click();
 		
 		Alert al = driver.switchTo().alert();
 //		al.accept();
 		al.dismiss();
+	}
+	
+	public void verifyPromptAlert() {
+		driver.navigate().to("https://demoqa.com/alerts");
+		WebElement promptAlert = driver.findElement(By.xpath("//button[@id='promtButton']"));
+		promptAlert.click();
+		
+		Alert al = driver.switchTo().alert();
+		al.sendKeys("Krishnan");
+		al.accept();
+//		al.dismiss();
 	}
 }
